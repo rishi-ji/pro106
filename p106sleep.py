@@ -2,10 +2,9 @@ import numpy as np
 import csv
 import pandas as pd 
 import plotly.express as px
-with open("p106sleep.csv") as f:
-    df = csv.DictReader(f)
-    fig = px.scatter(df, x="Coffee in ml", y="sleep in hours")
-    fig.show()
+df = pd.read_csv("p106sleep.csv")
+fig = px.scatter(df, x="Coffee in ml", y="sleep in hours")
+fig.show()
 def getDataSource(data_path):
     coffeeInMl = []
     sleepInHours = []
