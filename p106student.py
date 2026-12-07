@@ -2,10 +2,9 @@ import numpy as np
 import csv
 import pandas as pd 
 import plotly.express as px
-with open("p106student.csv") as f:
-    df = csv.DictReader(f)
-    fig = px.scatter(df, x="Marks In Percentage", y="Days Present")
-    fig.show()
+df = pd.read_csv("p106student.csv")
+fig = px.scatter(df, x="Marks In Percentage", y="Days Present")
+fig.show()
 def getDataSource(data_path):
     marksInPercentage = []
     daysPresent = []
@@ -19,7 +18,7 @@ def findCorrelation(dataSource):
     correlation = np.corrcoef(dataSource["x"], dataSource["y"])
     print("Correlation Between Marks In Percentage vs Days Present:- ", correlation[0,1])
 def setUp():
-    data_path = "student.csv"
+    data_path = "p106student.csv"
     dataSource = getDataSource(data_path)
     findCorrelation(dataSource)
 setUp()
